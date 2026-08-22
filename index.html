@@ -1,1637 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07111f">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 
   <title>Sandip Karki | Digital Forensics & Cybersecurity</title>
-
-  <meta
-    name="description"
-    content="Sandip Karki — Digital Forensic Investigator, cybersecurity professional and computer engineer."
-  />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-
-    /* =====================================================
-       GLOBAL
-    ===================================================== */
-
-    :root {
-      --bg: #050b14;
-      --bg2: #08111e;
-      --card: rgba(12, 25, 41, 0.72);
-
-      --text: #edf5ff;
-      --muted: #8ea0b6;
-
-      --blue: #38bdf8;
-      --indigo: #818cf8;
-      --green: #4ade80;
-
-      --border: rgba(148, 163, 184, 0.13);
-
-      --max: 1150px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .container {
-      width: min(var(--max), calc(100% - 40px));
-      margin: auto;
-    }
-
-
-    /* =====================================================
-       BACKGROUND
-    ===================================================== */
-
-    .background {
-      position: fixed;
-      inset: 0;
-      z-index: -10;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .glow-one {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-
-      top: -200px;
-      left: -150px;
-
-      border-radius: 50%;
-      background: rgba(56, 189, 248, .11);
-      filter: blur(130px);
-    }
-
-    .glow-two {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-
-      right: -250px;
-      top: 35%;
-
-      border-radius: 50%;
-      background: rgba(99, 102, 241, .10);
-      filter: blur(140px);
-    }
-
-    .grid {
-      position: absolute;
-      inset: 0;
-
-      opacity: .12;
-
-      background-image:
-        linear-gradient(
-          rgba(148,163,184,.1) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          90deg,
-          rgba(148,163,184,.1) 1px,
-          transparent 1px
-        );
-
-      background-size: 55px 55px;
-
-      mask-image: linear-gradient(
-        to bottom,
-        black,
-        transparent 75%
-      );
-    }
-
-
-    /* =====================================================
-       NAVIGATION
-    ===================================================== */
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-
-      z-index: 100;
-
-      transition: .3s ease;
-    }
-
-    nav.scrolled {
-      background: rgba(5, 11, 20, .88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 75px;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -.05em;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: .88rem;
-      transition: .2s;
-    }
-
-    .nav-links a:hover {
-      color: white;
-    }
-
-    .nav-contact {
-      padding: 9px 16px;
-
-      border: 1px solid rgba(56,189,248,.3);
-      border-radius: 8px;
-
-      color: var(--blue) !important;
-    }
-
-    .menu {
-      display: none;
-
-      border: 0;
-      background: none;
-
-      color: white;
-      font-size: 1.5rem;
-
-      cursor: pointer;
-    }
-
-
-    /* =====================================================
-       HERO
-    ===================================================== */
-
-    .hero {
-      min-height: 100vh;
-
-      display: flex;
-      align-items: center;
-
-      padding-top: 80px;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 70px;
-
-      align-items: center;
-    }
-
-    .small-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-
-      color: var(--blue);
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .75rem;
-      letter-spacing: .05em;
-    }
-
-    .small-label::before {
-      content: "";
-
-      width: 7px;
-      height: 7px;
-
-      border-radius: 50%;
-
-      background: var(--green);
-      box-shadow: 0 0 12px var(--green);
-    }
-
-    .hero h1 {
-      margin-top: 22px;
-
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: .92;
-
-      letter-spacing: -.08em;
-    }
-
-    .hero h1 span {
-      display: block;
-
-      background:
-        linear-gradient(
-          100deg,
-          #fff,
-          var(--blue),
-          var(--indigo)
-        );
-
-      -webkit-background-clip: text;
-      background-clip: text;
-
-      color: transparent;
-    }
-
-    .hero-role {
-      margin-top: 25px;
-
-      color: #c9d6e5;
-
-      font-size: 1.25rem;
-      font-weight: 500;
-    }
-
-    .hero-text {
-      max-width: 670px;
-
-      margin-top: 15px;
-
-      color: var(--muted);
-      font-size: .98rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-
-      margin-top: 30px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 12px 18px;
-
-      border-radius: 8px;
-
-      font-size: .88rem;
-      font-weight: 600;
-
-      transition: .25s;
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: #03101a;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(56,189,248,.18);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.025);
-    }
-
-    .btn-outline:hover {
-      border-color: rgba(56,189,248,.35);
-      color: var(--blue);
-    }
-
-
-    /* =====================================================
-       HERO PROFILE CARD
-    ===================================================== */
-
-    .profile-card {
-      position: relative;
-
-      padding: 30px;
-
-      border: 1px solid var(--border);
-      border-radius: 20px;
-
-      background:
-        linear-gradient(
-          145deg,
-          rgba(18,36,57,.9),
-          rgba(7,18,31,.75)
-        );
-
-      box-shadow:
-        0 30px 80px rgba(0,0,0,.25);
-    }
-
-    .profile-avatar {
-      width: 95px;
-      height: 95px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      margin-bottom: 25px;
-
-      border-radius: 50%;
-
-      border: 1px solid rgba(56,189,248,.3);
-
-      background:
-        linear-gradient(
-          135deg,
-          rgba(56,189,248,.15),
-          rgba(99,102,241,.12)
-        );
-
-      color: var(--blue);
-
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-
-    .profile-card h3 {
-      font-size: 1.3rem;
-    }
-
-    .profile-card p {
-      margin-top: 5px;
-
-      color: var(--muted);
-      font-size: .86rem;
-    }
-
-    .profile-line {
-      height: 1px;
-
-      margin: 25px 0;
-
-      background: var(--border);
-    }
-
-    .profile-location {
-      color: #b8c7d8;
-      font-size: .82rem;
-    }
-
-
-    /* =====================================================
-       SECTIONS
-    ===================================================== */
-
-    section {
-      padding: 110px 0;
-      scroll-margin-top: 70px;
-    }
-
-    .section-top {
-      margin-bottom: 45px;
-    }
-
-    .section-label {
-      color: var(--blue);
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .72rem;
-    }
-
-    .section-top h2 {
-      margin-top: 8px;
-
-      font-size: clamp(2rem, 4vw, 3.3rem);
-
-      line-height: 1.05;
-      letter-spacing: -.06em;
-    }
-
-    .section-top p {
-      max-width: 650px;
-
-      margin-top: 14px;
-
-      color: var(--muted);
-    }
-
-
-    /* =====================================================
-       ABOUT
-    ===================================================== */
-
-    .about-grid {
-      display: grid;
-
-      grid-template-columns: 1.2fr .8fr;
-
-      gap: 20px;
-    }
-
-    .card {
-      padding: 30px;
-
-      border: 1px solid var(--border);
-      border-radius: 16px;
-
-      background: var(--card);
-
-      backdrop-filter: blur(14px);
-
-      transition: .25s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56,189,248,.22);
-    }
-
-    .card h3 {
-      margin-bottom: 15px;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-
-    /* =====================================================
-       AREAS
-    ===================================================== */
-
-    .areas {
-      display: grid;
-
-      grid-template-columns:
-        repeat(3, 1fr);
-
-      gap: 16px;
-    }
-
-    .area {
-      padding: 27px;
-
-      min-height: 190px;
-    }
-
-    .area-number {
-      color: var(--blue);
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .7rem;
-    }
-
-    .area h3 {
-      margin-top: 25px;
-    }
-
-    .area p {
-      margin-top: 8px;
-    }
-
-
-    /* =====================================================
-       EDUCATION
-    ===================================================== */
-
-    .education {
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 20px;
-    }
-
-    .education-main {
-      min-height: 300px;
-    }
-
-    .education-tag {
-      display: inline-block;
-
-      padding: 6px 10px;
-
-      border-radius: 6px;
-
-      background: rgba(56,189,248,.08);
-
-      color: var(--blue);
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .7rem;
-    }
-
-    .education-main h3 {
-      margin-top: 25px;
-
-      font-size: 1.55rem;
-    }
-
-    .education-main h4 {
-      margin-top: 7px;
-
-      color: #b8c8da;
-      font-weight: 500;
-    }
-
-    .education-main p {
-      margin-top: 20px;
-    }
-
-    .education-side {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .education-side strong {
-      color: white;
-    }
-
-
-    /* =====================================================
-       PROFESSIONAL
-    ===================================================== */
-
-    .professional {
-      display: grid;
-
-      grid-template-columns: 180px 1fr;
-
-      gap: 35px;
-
-      padding: 30px 0;
-
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .professional-label {
-      color: var(--blue);
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .7rem;
-    }
-
-    .professional h3 {
-      font-size: 1.4rem;
-    }
-
-    .professional h4 {
-      margin-top: 4px;
-
-      color: #aebed0;
-      font-weight: 500;
-    }
-
-    .professional p {
-      max-width: 750px;
-
-      margin-top: 12px;
-
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-
-    /* =====================================================
-       STATEMENT
-    ===================================================== */
-
-    .statement {
-      padding: 55px;
-
-      border-radius: 20px;
-
-      border: 1px solid rgba(56,189,248,.18);
-
-      background:
-        linear-gradient(
-          120deg,
-          rgba(56,189,248,.07),
-          rgba(99,102,241,.06)
-        );
-    }
-
-    .statement h2 {
-      max-width: 800px;
-
-      font-size: clamp(2rem, 4vw, 3.4rem);
-
-      line-height: 1.08;
-      letter-spacing: -.06em;
-    }
-
-    .statement p {
-      max-width: 680px;
-
-      margin-top: 18px;
-
-      color: var(--muted);
-    }
-
-
-    /* =====================================================
-       CONTACT
-    ===================================================== */
-
-    .contact {
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 20px;
-    }
-
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      padding: 18px 0;
-
-      border-bottom: 1px solid var(--border);
-
-      color: var(--muted);
-
-      transition: .2s;
-    }
-
-    .contact-item:hover {
-      color: var(--blue);
-    }
-
-    .contact-label {
-      display: block;
-
-      color: #63748a;
-
-      font-family: "JetBrains Mono", monospace;
-      font-size: .65rem;
-
-      text-transform: uppercase;
-    }
-
-
-    /* =====================================================
-       FOOTER
-    ===================================================== */
-
-    footer {
-      padding: 35px 0 45px;
-
-      border-top: 1px solid var(--border);
-
-      color: #627389;
-      font-size: .75rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-
-    /* =====================================================
-       ANIMATION
-    ===================================================== */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-
-      transition:
-        opacity .7s ease,
-        transform .7s ease;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-
-    /* =====================================================
-       RESPONSIVE
-    ===================================================== */
-
-    @media(max-width: 850px) {
-
-      .hero-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-card {
-        max-width: 450px;
-      }
-
-      .about-grid,
-      .education,
-      .contact {
-        grid-template-columns: 1fr;
-      }
-
-      .areas {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .professional {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .nav-links {
-        display: none;
-
-        position: absolute;
-
-        top: 70px;
-        left: 15px;
-        right: 15px;
-
-        padding: 15px;
-
-        flex-direction: column;
-        align-items: stretch;
-
-        border: 1px solid var(--border);
-        border-radius: 12px;
-
-        background: rgba(5,11,20,.97);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 8px;
-      }
-
-      .menu {
-        display: block;
-      }
-
-    }
-
-
-    @media(max-width: 550px) {
-
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      .hero h1 {
-        font-size: 3.5rem;
-      }
-
-      section {
-        padding: 80px 0;
-      }
-
-      .areas {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 23px;
-      }
-
-      .statement {
-        padding: 30px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-      }
-
-    }
-
-  </style>
+  <meta name="description" content="Sandip Karki — digital forensics, cyber investigation, cybersecurity and computer engineering.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ersandipkarki.github.io/Introduction/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sandip Karki">
+  <meta property="og:title" content="Sandip Karki | Digital Forensics & Cybersecurity">
+  <meta property="og:description" content="A privacy-conscious professional profile focused on digital forensics, cyber investigation, cybersecurity and computer engineering.">
+  <meta property="og:url" content="https://ersandipkarki.github.io/Introduction/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sandip Karki | Digital Forensics & Cybersecurity">
+  <meta name="twitter:description" content="Digital forensics, cyber investigation, cybersecurity and computer engineering.">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- BACKGROUND -->
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
 
-  <div class="background">
-    <div class="glow-one"></div>
-    <div class="glow-two"></div>
-    <div class="grid"></div>
-  </div>
-
-
-  <!-- NAVIGATION -->
-
-  <nav id="navbar">
-
-    <div class="container nav-inner">
-
-      <a href="#home" class="logo">
-        Sandip<span>.</span>
+  <header class="site-header" id="top">
+    <div class="shell nav-shell">
+      <a class="brand" href="#top" aria-label="Sandip Karki home">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Sandip Karki</span>
       </a>
 
-      <button
-        class="menu"
-        id="menu"
-        aria-label="Menu"
-      >
-        ☰
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span aria-hidden="true">☰</span>
       </button>
 
-      <ul class="nav-links" id="navLinks">
-
-        <li>
-          <a href="#about">About</a>
-        </li>
-
-        <li>
-          <a href="#expertise">Expertise</a>
-        </li>
-
-        <li>
-          <a href="#education">Education</a>
-        </li>
-
-        <li>
-          <a href="#work">Work</a>
-        </li>
-
-        <li>
-          <a href="#contact" class="nav-contact">
-            Contact
-          </a>
-        </li>
-
-      </ul>
-
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#education">Education</a>
+        <a href="#principles">Principles</a>
+      </nav>
     </div>
-
-  </nav>
-
-
-  <!-- =====================================================
-       HERO
-  ====================================================== -->
-
-  <section class="hero" id="home">
-
-    <div class="container hero-layout">
-
-      <div class="reveal">
-
-        <div class="small-label">
-          DIGITAL FORENSICS & CYBERSECURITY
-        </div>
-
-        <h1>
-          Sandip
-          <span>Karki.</span>
-        </h1>
-
-        <div class="hero-role">
-          Digital Forensic Investigator · Cybersecurity Professional
-        </div>
-
-        <p class="hero-text">
-          Exploring the intersection of technology, digital
-          investigation and cybersecurity. Focused on understanding
-          digital evidence, securing information and solving
-          technology-driven challenges.
-        </p>
-
-        <div class="hero-buttons">
-
-          <a
-            href="#expertise"
-            class="btn btn-primary"
-          >
-            Explore My Work →
-          </a>
-
-          <a
-            href="#contact"
-            class="btn btn-outline"
-          >
-            Get in Touch
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <!-- PROFILE CARD -->
-
-      <div class="profile-card reveal">
-
-        <div class="profile-avatar">
-          SK
-        </div>
-
-        <h3>
-          Sandip Karki
-        </h3>
-
-        <p>
-          Deputy Superintendent of Police
-        </p>
-
-        <div class="profile-line"></div>
-
-        <div class="profile-location">
-          Digital Forensic Lab<br>
-          Crime Investigation Department<br>
-          Nepal Police Headquarters
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       ABOUT
-  ====================================================== -->
-
-  <section id="about">
-
-    <div class="container">
-
-      <div class="section-top reveal">
-
-        <div class="section-label">
-          01 / ABOUT
-        </div>
-
-        <h2>
-          Beyond the traditional CV.
-        </h2>
-
-        <p>
-          A technology-focused professional profile built around
-          digital investigation, cybersecurity and continuous
-          technical learning.
-        </p>
-
-      </div>
-
-
-      <div class="about-grid">
-
-        <div class="card reveal">
-
-          <h3>
-            Who I Am
-          </h3>
-
-          <p>
-            I work in the field of digital forensics and cyber
-            investigation, combining law-enforcement experience
-            with a strong foundation in computer engineering and
-            cybersecurity.
-          </p>
-
-          <br>
-
-          <p>
-            My interests extend across digital evidence,
-            network security, cyber investigation and the
-            technologies shaping modern criminal investigations.
-          </p>
-
-        </div>
-
-
-        <div class="card reveal">
-
-          <h3>
-            What Drives Me
-          </h3>
-
-          <p>
-            Curiosity, analytical thinking and the challenge of
-            turning complex digital information into meaningful
-            investigative insight.
-          </p>
-
-          <br>
-
-          <p>
-            I believe effective cybersecurity requires both
-            technical knowledge and an understanding of how
-            technology is actually used in the real world.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       EXPERTISE
-  ====================================================== -->
-
-  <section id="expertise">
-
-    <div class="container">
-
-      <div class="section-top reveal">
-
-        <div class="section-label">
-          02 / EXPERTISE
-        </div>
-
-        <h2>
-          Areas of focus.
-        </h2>
-
-        <p>
-          Technical domains that shape my professional interests
-          and investigative work.
-        </p>
-
-      </div>
-
-
-      <div class="areas">
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            01
+  </header>
+
+  <main id="main">
+    <section class="hero section">
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Digital forensics · cybersecurity</p>
+          <h1>Technology leaves traces.<br><span>Investigation creates understanding.</span></h1>
+          <p class="lede">I work across digital forensics, cyber investigation and cybersecurity, combining investigative experience with a foundation in computer engineering and network security.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#focus">Explore focus areas</a>
+            <a class="button button-secondary" href="#about">About me</a>
           </div>
 
-          <h3>
-            Digital Forensics
-          </h3>
-
-          <p>
-            Examination and interpretation of digital evidence
-            from computers, mobile devices and other digital
-            environments.
-          </p>
-
+          <ul class="signal-list" aria-label="Professional themes">
+            <li>Digital evidence</li>
+            <li>Cyber investigation</li>
+            <li>Network security</li>
+          </ul>
         </div>
 
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            02
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-frame">
+            <img src="assets/img/hero-forensics.svg" alt="" width="620" height="620">
           </div>
-
-          <h3>
-            Cyber Investigation
-          </h3>
-
-          <p>
-            Investigating technology-enabled incidents and
-            understanding the digital traces left behind.
-          </p>
-
-        </div>
-
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            03
+          <div class="visual-caption">
+            <span>PROFILE</span>
+            <strong>Sandip Karki</strong>
+            <small>Digital Forensics & Cybersecurity Professional · Nepal</small>
           </div>
-
-          <h3>
-            Network Security
-          </h3>
-
-          <p>
-            Interest in secure networks, traffic analysis,
-            infrastructure security and network-based threats.
-          </p>
-
         </div>
-
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            04
-          </div>
-
-          <h3>
-            Cybersecurity
-          </h3>
-
-          <p>
-            Security principles, threat analysis and practical
-            approaches to protecting digital systems.
-          </p>
-
-        </div>
-
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            05
-          </div>
-
-          <h3>
-            Digital Evidence
-          </h3>
-
-          <p>
-            Understanding the reliability, preservation and
-            analytical value of digital information.
-          </p>
-
-        </div>
-
-
-        <div class="card area reveal">
-
-          <div class="area-number">
-            06
-          </div>
-
-          <h3>
-            Computer Engineering
-          </h3>
-
-          <p>
-            Strong interest in computer systems, networks,
-            operating systems and emerging technologies.
-          </p>
-
-        </div>
-
       </div>
+    </section>
 
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       EDUCATION
-  ====================================================== -->
-
-  <section id="education">
-
-    <div class="container">
-
-      <div class="section-top reveal">
-
-        <div class="section-label">
-          03 / EDUCATION
-        </div>
-
-        <h2>
-          Technical foundation.
-        </h2>
-
-        <p>
-          Academic learning that supports my work in digital
-          forensics and cybersecurity.
-        </p>
-
-      </div>
-
-
-      <div class="education">
-
-        <div class="card education-main reveal">
-
-          <span class="education-tag">
-            COMPUTER ENGINEERING
-          </span>
-
-          <h3>
-            Master's in Computer Engineering
-          </h3>
-
-          <h4>
-            Network & Cyber Security
-          </h4>
-
-          <p>
-            Tribhuvan University
-          </p>
-
-          <p>
-            Advanced study focused on computer engineering,
-            networking, cybersecurity and security technologies.
-          </p>
-
-        </div>
-
-
-        <div class="card education-side reveal">
-
-          <h3>
-            Learning Philosophy
-          </h3>
-
-          <p>
-            Technology changes continuously. My approach to
-            professional development is therefore centered on
-            continuous learning, experimentation and staying
-            current with emerging cybersecurity and forensic
-            technologies.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       PROFESSIONAL WORK
-  ====================================================== -->
-
-  <section id="work">
-
-    <div class="container">
-
-      <div class="section-top reveal">
-
-        <div class="section-label">
-          04 / PROFESSIONAL WORK
-        </div>
-
-        <h2>
-          Serving through technology.
-        </h2>
-
-        <p>
-          Professional responsibilities at the intersection of
-          policing, investigation and digital technology.
-        </p>
-
-      </div>
-
-
-      <div class="professional reveal">
-
-        <div class="professional-label">
-          CURRENT ROLE
-        </div>
-
+    <section class="section" id="about">
+      <div class="shell split-heading reveal">
         <div>
+          <p class="section-index">01 / ABOUT</p>
+          <h2>Technical depth with an investigative mindset.</h2>
+        </div>
+        <p>I focus on interpreting digital evidence, understanding technology-enabled incidents and applying security knowledge in practical investigative contexts. My interests include computer systems, networks, operating systems and emerging technologies that influence modern digital investigations.</p>
+      </div>
 
-          <h3>
-            Deputy Superintendent of Police
-          </h3>
+      <div class="shell story-grid">
+        <article class="story-card reveal">
+          <span class="card-kicker">INVESTIGATION</span>
+          <h3>From evidence to insight</h3>
+          <p>Digital traces are most useful when they are handled carefully, interpreted in context and translated into clear investigative understanding.</p>
+        </article>
+        <article class="story-card reveal">
+          <span class="card-kicker">SECURITY</span>
+          <h3>Systems in the real world</h3>
+          <p>Effective cybersecurity requires technical knowledge together with an understanding of how people, systems and networks behave outside the laboratory.</p>
+        </article>
+        <article class="story-card reveal">
+          <span class="card-kicker">LEARNING</span>
+          <h3>Continuous development</h3>
+          <p>My approach is built around continuous learning, experimentation and staying current with forensic and cybersecurity technologies.</p>
+        </article>
+      </div>
+    </section>
 
-          <h4>
-            Digital Forensic Investigator
-          </h4>
-
-          <p>
-            Digital Forensic Lab, Crime Investigation Department,
-            Nepal Police Headquarters.
-          </p>
-
-          <p>
-            Working with digital technology and forensic
-            investigation to support the understanding and
-            analysis of digital evidence in investigative
-            contexts.
-          </p>
-
+    <section class="section section-panel" id="focus">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / FOCUS</p>
+          <h2>Areas of professional interest.</h2>
+          <p>Selected domains drawn from my digital investigation and computer engineering background.</p>
         </div>
 
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-forensics.svg" alt="" width="32" height="32"></div>
+            <span>01</span>
+            <h3>Digital Forensics</h3>
+            <p>Examination and interpretation of digital evidence from computers, mobile devices and digital environments.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-investigation.svg" alt="" width="32" height="32"></div>
+            <span>02</span>
+            <h3>Cyber Investigation</h3>
+            <p>Understanding technology-enabled incidents and the digital traces that support investigative analysis.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-network.svg" alt="" width="32" height="32"></div>
+            <span>03</span>
+            <h3>Network Security</h3>
+            <p>Secure networks, traffic analysis, infrastructure protection and network-based threats.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-shield.svg" alt="" width="32" height="32"></div>
+            <span>04</span>
+            <h3>Cybersecurity</h3>
+            <p>Security principles, threat analysis and practical approaches for protecting digital systems.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-evidence.svg" alt="" width="32" height="32"></div>
+            <span>05</span>
+            <h3>Digital Evidence</h3>
+            <p>Reliability, preservation and analytical value of information used in digital investigative work.</p>
+          </article>
+          <article class="focus-card reveal">
+            <div class="icon-box"><img src="assets/img/icon-compute.svg" alt="" width="32" height="32"></div>
+            <span>06</span>
+            <h3>Computer Engineering</h3>
+            <p>Computer systems, networks, operating systems and technologies that underpin secure digital environments.</p>
+          </article>
+        </div>
       </div>
+    </section>
 
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       STATEMENT
-  ====================================================== -->
-
-  <section>
-
-    <div class="container">
-
-      <div class="statement reveal">
-
-        <h2>
-          Technology leaves traces.
-          Investigation turns those traces
-          into understanding.
-        </h2>
-
-        <p>
-          My professional interest lies in discovering those
-          traces, understanding their significance and applying
-          technology responsibly in the pursuit of digital
-          investigation and security.
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       CONTACT
-  ====================================================== -->
-
-  <section id="contact">
-
-    <div class="container">
-
-      <div class="section-top reveal">
-
-        <div class="section-label">
-          05 / CONTACT
+    <section class="section" id="education">
+      <div class="shell education-grid">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / EDUCATION</p>
+          <h2>Academic foundation.</h2>
+          <p>Formal study supporting work in networks, security and digital investigation.</p>
         </div>
 
-        <h2>
-          Let's connect.
-        </h2>
-
-        <p>
-          For professional, academic and technology-related
-          communication.
-        </p>
-
+        <article class="education-card reveal">
+          <div class="education-art" aria-hidden="true">
+            <img src="assets/img/education-network.svg" alt="" width="480" height="280">
+          </div>
+          <div class="education-body">
+            <p class="tag">COMPUTER ENGINEERING</p>
+            <h3>Master's in Computer Engineering</h3>
+            <p class="degree-focus">Network & Cyber Security</p>
+            <p class="university">Tribhuvan University</p>
+            <p>Advanced study focused on computer engineering, networking, cybersecurity and security technologies.</p>
+          </div>
+        </article>
       </div>
+    </section>
 
-
-      <div class="contact">
-
-        <div class="card reveal">
-
-          <h3>
-            Professional
-          </h3>
-
-          <!-- Replace these placeholders -->
-
-          <a
-            href="mailto:your.email@example.com"
-            class="contact-item"
-          >
-
-            <span>
-              <span class="contact-label">
-                Email
-              </span>
-
-              your.email@example.com
-            </span>
-
-            ↗
-
-          </a>
-
-
-          <a
-            href="#"
-            class="contact-item"
-          >
-
-            <span>
-              <span class="contact-label">
-                LinkedIn
-              </span>
-
-              Professional Profile
-            </span>
-
-            ↗
-
-          </a>
-
-
-          <a
-            href="#"
-            class="contact-item"
-          >
-
-            <span>
-              <span class="contact-label">
-                GitHub
-              </span>
-
-              Technical Projects
-            </span>
-
-            ↗
-
-          </a>
-
+    <section class="section" id="principles">
+      <div class="shell principles-wrap reveal">
+        <div>
+          <p class="section-index">04 / PUBLIC PROFILE PRINCIPLES</p>
+          <h2>Useful information, deliberately limited exposure.</h2>
         </div>
-
-
-        <div class="card reveal">
-
-          <h3>
-            Based At
-          </h3>
-
-          <p>
-            Digital Forensic Lab<br>
-            Crime Investigation Department<br>
-            Nepal Police Headquarters<br>
-            Nepal
-          </p>
-
-          <br>
-
-          <p>
-            Digital Forensics · Cybersecurity ·
-            Network Security · Computer Engineering
-          </p>
-
+        <div class="principles-grid">
+          <div><strong>01</strong><p>Share professional themes without publishing operational locations or internal work details.</p></div>
+          <div><strong>02</strong><p>Keep public contact channels separate from private or organizational addresses.</p></div>
+          <div><strong>03</strong><p>Use a static, dependency-light site with no analytics, cookies, trackers or third-party scripts.</p></div>
+          <div><strong>04</strong><p>Publish only material that is appropriate to remain indexed, copied and archived publicly.</p></div>
         </div>
-
       </div>
+    </section>
 
+    <section class="section closing-section">
+      <div class="shell closing reveal">
+        <p class="eyebrow">DIGITAL FORENSICS · CYBERSECURITY · ENGINEERING</p>
+        <h2>Curiosity, analytical thinking and responsible use of technology.</h2>
+        <p>This site intentionally presents a concise professional profile rather than an operational résumé.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <p>© <span id="year">2026</span> Sandip Karki</p>
+      <p>Static · privacy-conscious · GitHub Pages ready</p>
     </div>
-
-  </section>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    <div class="container footer-inner">
-
-      <div>
-        © <span id="year"></span> Sandip Karki
-      </div>
-
-      <div>
-        Digital Forensics · Cybersecurity
-      </div>
-
-    </div>
-
   </footer>
-
-
-  <!-- =====================================================
-       JAVASCRIPT
-  ====================================================== -->
-
-  <script>
-
-    /* Current year */
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-
-    /* Navbar */
-
-    const navbar =
-      document.getElementById("navbar");
-
-    window.addEventListener("scroll", () => {
-
-      if (window.scrollY > 30) {
-        navbar.classList.add("scrolled");
-      } else {
-        navbar.classList.remove("scrolled");
-      }
-
-    });
-
-
-    /* Mobile menu */
-
-    const menu =
-      document.getElementById("menu");
-
-    const navLinks =
-      document.getElementById("navLinks");
-
-    menu.addEventListener("click", () => {
-
-      navLinks.classList.toggle("active");
-
-    });
-
-
-    /* Close menu after navigation */
-
-    document.querySelectorAll(".nav-links a")
-      .forEach(link => {
-
-        link.addEventListener("click", () => {
-
-          navLinks.classList.remove("active");
-
-        });
-
-      });
-
-
-    /* Reveal animation */
-
-    const revealElements =
-      document.querySelectorAll(".reveal");
-
-    const observer =
-      new IntersectionObserver(
-        entries => {
-
-          entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-              entry.target.classList.add("show");
-
-              observer.unobserve(entry.target);
-
-            }
-
-          });
-
-        },
-        {
-          threshold: .12
-        }
-      );
-
-
-    revealElements.forEach(element => {
-
-      observer.observe(element);
-
-    });
-
-  </script>
-
 </body>
 </html>
