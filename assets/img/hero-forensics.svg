@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract digital forensics graphic</title>
+  <desc id="desc">A shield surrounded by network nodes, circuit lines and evidence markers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2134"/><stop offset="1" stop-color="#06111d"/></linearGradient>
+    <linearGradient id="stroke" x1="130" y1="120" x2="490" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#58d7ff"/><stop offset="1" stop-color="#7c9cff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#58d7ff" stop-opacity=".20"/><stop offset="1" stop-color="#58d7ff" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="620" height="620" fill="url(#bg)"/>
+  <g opacity=".34" stroke="#6f8ca8" stroke-width="1">
+    <path d="M0 100h620M0 205h620M0 310h620M0 415h620M0 520h620"/>
+    <path d="M100 0v620M205 0v620M310 0v620M415 0v620M520 0v620"/>
+  </g>
+  <circle cx="310" cy="300" r="230" fill="url(#glow)" filter="url(#soft)"/>
+  <g fill="none" stroke="#49667f" stroke-width="1.5" opacity=".9">
+    <path d="M95 160h85l45 48h46"/>
+    <path d="M525 150h-75l-45 55h-54"/>
+    <path d="M82 420h102l39-42h52"/>
+    <path d="M538 430h-98l-47-50h-50"/>
+    <path d="M310 75v70M310 465v80"/>
+  </g>
+  <g fill="#07111f" stroke="#58d7ff" stroke-width="2">
+    <circle cx="95" cy="160" r="7"/><circle cx="525" cy="150" r="7"/><circle cx="82" cy="420" r="7"/><circle cx="538" cy="430" r="7"/>
+    <circle cx="310" cy="75" r="7"/><circle cx="310" cy="545" r="7"/>
+  </g>
+  <g opacity=".9">
+    <circle cx="148" cy="244" r="4" fill="#75f1c8"/><circle cx="465" cy="255" r="4" fill="#75f1c8"/>
+    <circle cx="144" cy="338" r="4" fill="#7c9cff"/><circle cx="475" cy="348" r="4" fill="#7c9cff"/>
+  </g>
+  <path d="M310 145 432 192v99c0 86-49 151-122 184-73-33-122-98-122-184v-99l122-47Z" fill="#071521" stroke="url(#stroke)" stroke-width="4"/>
+  <path d="M310 184 393 216v72c0 58-31 105-83 134-52-29-83-76-83-134v-72l83-32Z" fill="none" stroke="#314f68" stroke-width="2"/>
+  <circle cx="310" cy="294" r="49" fill="#0a2031" stroke="#58d7ff" stroke-width="3"/>
+  <path d="M288 294h44M310 272v44" stroke="#75f1c8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M268 354c14 19 29 31 42 38 14-8 29-20 42-38" fill="none" stroke="#7c9cff" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="ui-monospace,monospace" font-size="13" fill="#7f9ab3">
+    <text x="46" y="140">EVIDENCE</text><text x="455" y="130">NETWORK</text><text x="45" y="454">TRACE</text><text x="471" y="464">VERIFY</text>
+  </g>
+</svg>
